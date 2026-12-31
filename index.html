@@ -2,87 +2,166 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>অ্যাডমিন প্যানেল | পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</title>
     <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
-    <style>body { font-family: 'Hind Siliguri', sans-serif; background-color: #f1f5f9; }</style>
+    <script src="https://unpkg.com"></script>
+    <style>
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            background-color: #eef2f6;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-shell {
+            max-width: 520px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #f8fafc;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+            padding-bottom: 40px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #0d9488 55%, #0284c7 100%);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-item {
+            animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tap-btn {
+            transition: transform 0.15s ease;
+        }
+        .tap-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
 </head>
-<body class="text-slate-800">
+<body>
 
-    <!-- Login Box -->
-    <div id="login-box" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-4">
-            <h1 class="text-xl font-bold text-center text-slate-900">অ্যাডমিন লগইন</h1>
-            <p class="text-xs text-center text-slate-500">পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</p>
-            <input type="email" id="email" placeholder="অ্যাডমিন ইমেইল" class="w-full border rounded-xl px-4 py-2.5 text-sm">
-            <input type="password" id="pass" placeholder="পাসওয়ার্ড" class="w-full border rounded-xl px-4 py-2.5 text-sm">
-            <button onclick="login()" class="w-full bg-teal-600 text-white py-2.5 rounded-xl font-bold text-sm">লগইন করুন</button>
-            <div class="text-center"><a href="index.html" class="text-xs text-teal-600">&larr; মূল ওয়েবসাইটে যান</a></div>
+    <div class="app-shell">
+        
+        <!-- Top Header & Balance Summary -->
+        <header class="hero-gradient text-white pt-6 pb-8 px-4 rounded-b-[32px] shadow-lg relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <!-- Title Bar -->
+            <div class="flex items-center justify-between mb-5 relative z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                        <i data-lucide="car-taxi-front" class="w-5 h-5 text-emerald-200"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold leading-tight">পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</h1>
+                        <p class="text-[11px] text-teal-100 flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> লাইভ হিসাব ও সদস্য তালিকা
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 2 Cards: Total Balance & Total Expenses -->
+            <div class="grid grid-cols-2 gap-3 relative z-10">
+                <!-- Total Balance -->
+                <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-teal-100 mb-1">
+                        <span class="text-xs font-medium">Total Balance (মোট জমা)</span>
+                        <i data-lucide="wallet" class="w-4 h-4 text-emerald-300"></i>
+                    </div>
+                    <p id="total-balance" class="text-2xl font-bold text-white">৳ ১,৭০০</p>
+                    <p id="net-cash-note" class="text-[10px] text-emerald-200 mt-0.5">অবশিষ্ট ক্যাশ: ৳ ১,৭০০</p>
+                </div>
+
+                <!-- Total Expenses -->
+                <div class="bg-slate-900/40 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-rose-200 mb-1">
+                        <span class="text-xs font-medium">Total Expenses (মোট খরচ)</span>
+                        <i data-lucide="receipt" class="w-4 h-4 text-rose-300"></i>
+                    </div>
+                    <p id="total-expenses" class="text-2xl font-bold text-rose-300">৳ ০</p>
+                    <p class="text-[10px] text-slate-300 mt-0.5">সকল প্রোগ্রামের খরচ</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search & List Header -->
+        <div class="px-4 mt-5 space-y-3">
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                <input type="text" id="search-input" onkeyup="renderList()" placeholder="নাম বা গাড়ির নম্বর লিখে খুঁজুন..." class="w-full bg-white pl-10 pr-4 py-2.5 rounded-2xl text-xs font-medium shadow-sm border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+
+            <!-- Column Labels -->
+            <div class="flex items-center justify-between px-3 py-1.5 bg-slate-200/70 rounded-xl text-[11px] font-bold text-slate-600">
+                <div class="flex items-center gap-3">
+                    <span>SL</span>
+                    <span>সদস্য ও গাড়ি নং</span>
+                </div>
+                <span>টাকা (Amount)</span>
+            </div>
+
+            <!-- Member List Container -->
+            <div id="member-list-container" class="space-y-2.5">
+                <!-- Dynamic Cards Render Here -->
+            </div>
+
+            <!-- Expense Details Section -->
+            <div id="expense-section" class="hidden pt-4">
+                <h3 class="text-xs font-bold text-rose-700 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <i data-lucide="list-minus" class="w-4 h-4"></i> খরচের বিস্তারিত হিসাব
+                </h3>
+                <div id="expense-list-container" class="bg-white rounded-2xl p-3 shadow-sm border border-rose-100 space-y-2"></div>
+            </div>
         </div>
+
     </div>
 
-    <!-- Admin Dashboard -->
-    <div id="dashboard" class="hidden max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
-        <div class="bg-slate-900 text-white p-4 rounded-2xl flex justify-between items-center">
+    <!-- Bottom Sheet Modal for Avatar Photo Upload -->
+    <div id="photo-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-end justify-center z-50">
+        <div class="bg-white w-full max-w-[520px] rounded-t-[30px] p-6 space-y-4 shadow-2xl animate-item">
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+            
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold text-slate-900">প্রোফাইল ছবি পরিবর্তন</h3>
+                <button onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="bg-teal-50 p-3 rounded-2xl border border-teal-100 flex items-center gap-3">
+                <img id="modal-avatar" src="" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+                <div>
+                    <p class="text-[11px] text-teal-700 font-semibold">সদস্যের নাম</p>
+                    <p id="modal-name" class="text-sm font-bold text-slate-900"></p>
+                </div>
+            </div>
+            <input type="hidden" id="modal-id">
+
             <div>
-                <h1 class="font-bold text-teal-400">অ্যাডমিন ড্যাশবোর্ড</h1>
-                <p class="text-xs text-slate-400">সদস্য ও খরচ নিয়ন্ত্রণ</p>
-            </div>
-            <div class="flex gap-2">
-                <a href="index.html" target="_blank" class="text-xs bg-slate-800 px-3 py-2 rounded-xl">লাইভ সাইট</a>
-                <button onclick="logout()" class="text-xs bg-rose-600 px-3 py-2 rounded-xl font-bold">লগআউট</button>
-            </div>
-        </div>
-
-        <!-- Add Expense & Add Member Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Add Expense -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm space-y-3">
-                <h2 class="font-bold text-sm text-rose-600">+ নতুন খরচ (Expense) যুক্ত করুন</h2>
-                <input type="text" id="exp-reason" placeholder="খরচের বিবরণ (যেমন: নাস্তা খরচ)" class="w-full border rounded-xl px-3 py-2 text-sm">
-                <div class="grid grid-cols-2 gap-2">
-                    <input type="number" id="exp-amount" placeholder="টাকার পরিমাণ" class="border rounded-xl px-3 py-2 text-sm">
-                    <input type="date" id="exp-date" class="border rounded-xl px-3 py-2 text-sm">
-                </div>
-                <button onclick="addExpense()" class="w-full bg-rose-600 text-white py-2 rounded-xl text-sm font-bold">খরচ সেভ করুন</button>
+                <label class="block text-xs font-bold text-slate-700 mb-1">আপনার ৪ সংখ্যার গোপন পিন দিন (ডিফল্ট: 1234)</label>
+                <input type="password" id="modal-pin" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold bg-slate-100 rounded-2xl py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
 
-            <!-- Add New Member -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm space-y-3">
-                <h2 class="font-bold text-sm text-teal-700">+ নতুন সদস্য যুক্ত করুন</h2>
-                <div class="grid grid-cols-3 gap-2">
-                    <input type="number" id="m-sl" placeholder="SL (19)" class="border rounded-xl px-3 py-2 text-sm">
-                    <input type="text" id="m-name" placeholder="নাম" class="col-span-2 border rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <input type="text" id="m-cng" placeholder="গাড়ি নং" class="border rounded-xl px-3 py-2 text-sm">
-                    <input type="number" id="m-amt" placeholder="টাকা (100)" class="border rounded-xl px-3 py-2 text-sm">
-                    <input type="text" id="m-pin" maxlength="4" placeholder="পিন (1234)" class="border rounded-xl px-3 py-2 text-sm">
-                </div>
-                <button onclick="addNewMember()" class="w-full bg-teal-600 text-white py-2 rounded-xl text-sm font-bold">সদস্য যুক্ত করুন</button>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">নতুন ছবি সিলেক্ট করুন</label>
+                <input type="file" id="modal-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-600 file:text-white bg-slate-100 rounded-2xl p-1.5">
             </div>
-        </div>
 
-        <!-- Edit Existing Members (Amount & PIN) -->
-        <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <h2 class="font-bold text-sm text-slate-800 mb-3">সদস্যদের টাকা (Amount) ও পিন আপডেট করুন</h2>
-            <div id="admin-members-table" class="space-y-2 max-h-96 overflow-y-auto"></div>
-        </div>
-
-        <!-- Expenses List -->
-        <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <h2 class="font-bold text-sm text-rose-700 mb-3">খরচের তালিকা</h2>
-            <div id="admin-expenses-table" class="space-y-2"></div>
+            <button onclick="uploadAvatar()" id="btn-save-photo" class="tap-btn w-full bg-gradient-to-r from-teal-600 to-emerald-600 text-white py-3 rounded-2xl text-sm font-bold shadow-md flex items-center justify-center gap-2">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span>ছবি আপলোড করুন</span>
+            </button>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://gstatic.com";
-        import { getDatabase, ref, onValue, push, update, remove } from "https://gstatic.com";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+        import { getDatabase, ref, onValue, set, update } from "https://gstatic.com";
 
-        // এখানে আপনার একই Firebase Config বসান
+        // ১. এখানে আপনার Firebase Config বসান
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_firebaseapp.com",
@@ -93,84 +172,218 @@
             appId: "YOUR_APP_ID"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const auth = getAuth(app);
+        // ২. এখানে আপনার ImgBB API Key বসান
+        const IMGBB_API_KEY = "YOUR_IMGBB_API_KEY";
 
-        onAuthStateChanged(auth, (u) => {
-            document.getElementById('login-box').classList.toggle('hidden', !!u);
-            document.getElementById('dashboard').classList.toggle('hidden', !u);
-        });
+        const initialMembers = [
+            { id: "m01", sl: 1, name: "Sajjad", cng: "2014", amount: 100, pin: "1234", photo: "" },
+            { id: "m02", sl: 2, name: "Masud", cng: "9136", amount: 100, pin: "1234", photo: "" },
+            { id: "m03", sl: 3, name: "Alomgir", cng: "7067", amount: 100, pin: "1234", photo: "" },
+            { id: "m04", sl: 4, name: "Khurshed", cng: "6008", amount: 100, pin: "1234", photo: "" },
+            { id: "m05", sl: 5, name: "Aktar", cng: "8135", amount: 100, pin: "1234", photo: "" },
+            { id: "m06", sl: 6, name: "Lever Farok", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m07", sl: 7, name: "Jubayed", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m08", sl: 8, name: "Bacha", cng: "3274", amount: 100, pin: "1234", photo: "" },
+            { id: "m09", sl: 9, name: "Noyon", cng: "3172", amount: 100, pin: "1234", photo: "" },
+            { id: "m10", sl: 10, name: "Taleb", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m11", sl: 11, name: "Didar", cng: "3672", amount: 100, pin: "1234", photo: "" },
+            { id: "m12", sl: 12, name: "Hannan", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m13", sl: 13, name: "Monir", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m14", sl: 14, name: "Foysal", cng: "Hotel", amount: 100, pin: "1234", photo: "" },
+            { id: "m15", sl: 15, name: "Mona", cng: "July juddha", amount: 100, pin: "1234", photo: "" },
+            { id: "m16", sl: 16, name: "Yousuf", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
+            { id: "m17", sl: 17, name: "Arfat", cng: "5168", amount: 100, pin: "1234", photo: "" },
+            { id: "m18", sl: 18, name: "Alomgir", cng: "783", amount: 0, pin: "1234", photo: "" }
+        ];
 
-        window.login = () => signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value).catch(() => alert('ভুল ইমেইল বা পাসওয়ার্ড!'));
-        window.logout = () => signOut(auth);
+        let membersMap = {};
+        initialMembers.forEach(m => { membersMap[m.id] = m; });
 
-        onValue(ref(db, 'somiti_members'), (snap) => {
-            const data = snap.val() || {};
-            const box = document.getElementById('admin-members-table');
-            box.innerHTML = '';
-            Object.values(data).sort((a,b) => a.sl - b.sl).forEach(m => {
-                box.innerHTML += `
-                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-xl text-xs border">
-                        <div class="font-bold w-36 truncate">${m.sl}. ${m.name} (${m.cng})</div>
-                        <div class="flex items-center gap-1.5">
-                            <span>৳</span>
-                            <input type="number" id="amt-${m.id}" value="${m.amount}" class="w-16 border rounded px-1.5 py-1 bg-white font-bold">
-                            <span>PIN:</span>
-                            <input type="text" id="pin-${m.id}" value="${m.pin}" maxlength="4" class="w-14 border rounded px-1.5 py-1 bg-white">
-                            <button onclick="saveMember('${m.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">সেভ</button>
-                            <button onclick="del('somiti_members/${m.id}')" class="text-rose-600 font-bold px-1">X</button>
+        let totalBalance = 1700;
+        let totalExpenses = 0;
+
+        const cardColors = [
+            "border-l-4 border-l-emerald-500",
+            "border-l-4 border-l-sky-500",
+            "border-l-4 border-l-amber-500",
+            "border-l-4 border-l-purple-500",
+            "border-l-4 border-l-teal-500"
+        ];
+
+        const toBn = (num) => Number(num).toLocaleString('bn-BD');
+
+        function getAvatarUrl(m) {
+            return m.photo && m.photo.trim() !== "" 
+                ? m.photo 
+                : `https://ui-avatars.com{encodeURIComponent(m.name)}&background=0d9488&color=fff&bold=true&size=128`;
+        }
+
+        function updateTotalsUI() {
+            document.getElementById('total-balance').innerText = `৳ ${toBn(totalBalance)}`;
+            document.getElementById('total-expenses').innerText = `৳ ${toBn(totalExpenses)}`;
+            document.getElementById('net-cash-note').innerText = `অবশিষ্ট ক্যাশ: ৳ ${toBn(totalBalance - totalExpenses)}`;
+        }
+
+        window.renderList = () => {
+            const container = document.getElementById('member-list-container');
+            const query = document.getElementById('search-input').value.toLowerCase();
+            container.innerHTML = '';
+
+            const list = Object.values(membersMap).sort((a, b) => (a.sl || 999) - (b.sl || 999));
+            
+            let sum = 0;
+            list.forEach(m => { sum += Number(m.amount || 0); });
+            totalBalance = sum;
+            updateTotalsUI();
+
+            list.forEach((m, index) => {
+                if (query && !m.name.toLowerCase().includes(query) && !String(m.cng).toLowerCase().includes(query)) return;
+
+                const borderStyle = cardColors[index % cardColors.length];
+                const avatar = getAvatarUrl(m);
+                const isOnTest = String(m.cng).toUpperCase() === "ON TEST";
+                const cngBadgeClass = isOnTest 
+                    ? "bg-amber-50 text-amber-700 border-amber-200" 
+                    : "bg-teal-50 text-teal-800 border-teal-200";
+                
+                const amt = Number(m.amount || 0);
+                const amtBadgeClass = amt > 0 
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
+                    : "bg-slate-100 text-slate-500 border-slate-200";
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 ${borderStyle} flex items-center justify-between gap-2.5 animate-item">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 text-center text-xs font-bold text-slate-400 shrink-0">
+                                ${String(m.sl || index + 1).padStart(2, '0')}
+                            </span>
+                            <div onclick="openPhotoModal('${m.id}')" class="tap-btn relative shrink-0 cursor-pointer" title="ছবি পরিবর্তন করতে ক্লিক করুন">
+                                <img src="${avatar}" class="w-11 h-11 rounded-full object-cover border-2 border-slate-100 shadow-sm">
+                                <span class="absolute -bottom-0.5 -right-0.5 bg-slate-800 text-white p-1 rounded-full shadow">
+                                    <i data-lucide="camera" class="w-2.5 h-2.5"></i>
+                                </span>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-slate-900 text-sm truncate">${m.name}</h4>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md border mt-0.5 ${cngBadgeClass}">
+                                    <i data-lucide="car" class="w-3 h-3"></i> ${m.cng}
+                                </span>
+                            </div>
                         </div>
-                    </div>`;
+                        <div class="shrink-0 text-right">
+                            <span class="inline-block text-xs font-bold px-3 py-1.5 rounded-xl border ${amtBadgeClass}">
+                                ৳ ${toBn(amt)}/-
+                            </span>
+                        </div>
+                    </div>
+                `;
             });
-        });
-
-        onValue(ref(db, 'somiti_expenses'), (snap) => {
-            const data = snap.val() || {};
-            const box = document.getElementById('admin-expenses-table');
-            box.innerHTML = '';
-            Object.keys(data).reverse().forEach(k => {
-                const e = data[k];
-                box.innerHTML += `
-                    <div class="flex justify-between items-center p-2 bg-rose-50/50 rounded-xl text-xs">
-                        <span><b>${e.reason}</b> (${e.date || ''}) — ৳ ${e.amount}</span>
-                        <button onclick="del('somiti_expenses/${k}')" class="text-rose-600 font-bold">মুছুন</button>
-                    </div>`;
-            });
-        });
-
-        window.saveMember = async (id) => {
-            const amount = Number(document.getElementById(`amt-${id}`).value);
-            const pin = document.getElementById(`pin-${id}`).value;
-            await update(ref(db, `somiti_members/${id}`), { amount, pin });
-            alert('আপডেট হয়েছে!');
+            if (window.lucide) lucide.createIcons();
         };
 
-        window.addNewMember = async () => {
-            const sl = Number(document.getElementById('m-sl').value);
-            const name = document.getElementById('m-name').value;
-            const cng = document.getElementById('m-cng').value;
-            const amount = Number(document.getElementById('m-amt').value || 0);
-            const pin = document.getElementById('m-pin').value || "1234";
-            if (!name) return alert('নাম দিন');
-            const newRef = push(ref(db, 'somiti_members'));
-            await update(newRef, { id: newRef.key, sl, name, cng, amount, pin, photo: "" });
-            alert('নতুন সদস্য যুক্ত হয়েছে!');
+        // Render initial list immediately
+        renderList();
+
+        // Connect Firebase
+        let db = null;
+        try {
+            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                const app = initializeApp(firebaseConfig);
+                db = getDatabase(app);
+
+                onValue(ref(db, 'somiti_members'), (snap) => {
+                    const val = snap.val();
+                    if (!val) {
+                        set(ref(db, 'somiti_members'), membersMap);
+                    } else {
+                        membersMap = val;
+                        renderList();
+                    }
+                });
+
+                onValue(ref(db, 'somiti_expenses'), (snap) => {
+                    const expData = snap.val() || {};
+                    let expSum = 0;
+                    const expContainer = document.getElementById('expense-list-container');
+                    expContainer.innerHTML = '';
+
+                    const keys = Object.keys(expData).reverse();
+                    keys.forEach(k => {
+                        const item = expData[k];
+                        const amt = Number(item.amount || 0);
+                        expSum += amt;
+                        expContainer.innerHTML += `
+                            <div class="flex justify-between items-center text-xs py-1.5 border-b border-slate-100 last:border-0">
+                                <div>
+                                    <p class="font-bold text-slate-800">${item.reason}</p>
+                                    <span class="text-[10px] text-slate-400">${item.date || ''}</span>
+                                </div>
+                                <span class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">৳ ${toBn(amt)}</span>
+                            </div>
+                        `;
+                    });
+
+                    document.getElementById('expense-section').classList.toggle('hidden', keys.length === 0);
+                    totalExpenses = expSum;
+                    updateTotalsUI();
+                });
+            }
+        } catch (err) {
+            console.error("Firebase Config Error:", err);
+        }
+
+        // Modal Controls
+        window.openPhotoModal = (id) => {
+            const m = membersMap[id];
+            if (!m) return;
+            document.getElementById('modal-id').value = id;
+            document.getElementById('modal-name').innerText = `${m.name} (${m.cng})`;
+            document.getElementById('modal-avatar').src = getAvatarUrl(m);
+            document.getElementById('modal-pin').value = '';
+            document.getElementById('modal-file').value = '';
+            document.getElementById('photo-modal').classList.replace('hidden', 'flex');
         };
 
-        window.addExpense = async () => {
-            const reason = document.getElementById('exp-reason').value;
-            const amount = Number(document.getElementById('exp-amount').value);
-            const date = document.getElementById('exp-date').value;
-            if (!reason || !amount) return alert('বিবরণ ও টাকা দিন');
-            await push(ref(db, 'somiti_expenses'), { reason, amount, date });
-            alert('খরচ যুক্ত হয়েছে!');
-            document.getElementById('exp-reason').value = '';
-            document.getElementById('exp-amount').value = '';
+        window.closePhotoModal = () => {
+            document.getElementById('photo-modal').classList.replace('flex', 'hidden');
         };
 
-        window.del = async (path) => {
-            if (confirm('নিশ্চিতভাবে মুছে ফেলবেন?')) await remove(ref(db, path));
+        window.uploadAvatar = async () => {
+            if (!db) return alert('প্রথমে কোডে আপনার Firebase Config বসান!');
+            const id = document.getElementById('modal-id').value;
+            const pin = document.getElementById('modal-pin').value;
+            const file = document.getElementById('modal-file').files[0];
+
+            if (!membersMap[id] || String(membersMap[id].pin) !== String(pin)) {
+                return alert('ভুল পিন কোড! সঠিক ৪ সংখ্যার পিন দিন।');
+            }
+            if (!file) {
+                return alert('দয়া করে গ্যালারি থেকে একটি ছবি সিলেক্ট করুন।');
+            }
+
+            const btn = document.getElementById('btn-save-photo');
+            btn.innerHTML = '<span>আপলোড হচ্ছে...</span>';
+            btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const res = await fetch(`https://imgbb.com{IMGBB_API_KEY}`, { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    await update(ref(db, `somiti_members/${id}`), { photo: data.data.url });
+                    alert('আপনার ছবি সফলভাবে আপডেট হয়েছে!');
+                    closePhotoModal();
+                } else {
+                    alert('ছবি আপলোড ব্যর্থ হয়েছে। আপনার ImgBB API Key চেক করুন।');
+                }
+            } catch (e) {
+                alert('ইন্টারনেট সংযোগ বা API কী ভুল আছে।');
+            }
+            btn.innerHTML = '<i data-lucide="camera" class="w-4 h-4"></i><span>ছবি আপলোড করুন</span>';
+            btn.disabled = false;
+            if (window.lucide) lucide.createIcons();
         };
     </script>
 </body>
