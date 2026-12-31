@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন প্যানেল | পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>body { font-family: 'Hind Siliguri', sans-serif; background-color: #f1f5f9; }</style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Login Box -->
+    <div id="login-box" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-4">
+            <h1 class="text-xl font-bold text-center text-slate-900">অ্যাডমিন লগইন</h1>
+            <p class="text-xs text-center text-slate-500">পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</p>
+            <input type="email" id="email" placeholder="অ্যাডমিন ইমেইল" class="w-full border rounded-xl px-4 py-2.5 text-sm">
+            <input type="password" id="pass" placeholder="পাসওয়ার্ড" class="w-full border rounded-xl px-4 py-2.5 text-sm">
+            <button onclick="login()" class="w-full bg-teal-600 text-white py-2.5 rounded-xl font-bold text-sm">লগইন করুন</button>
+            <div class="text-center"><a href="index.html" class="text-xs text-teal-600">&larr; মূল ওয়েবসাইটে যান</a></div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboard" class="hidden max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
+        <div class="bg-slate-900 text-white p-4 rounded-2xl flex justify-between items-center">
+            <div>
+                <h1 class="font-bold text-teal-400">অ্যাডমিন ড্যাশবোর্ড</h1>
+                <p class="text-xs text-slate-400">সদস্য ও খরচ নিয়ন্ত্রণ</p>
+            </div>
+            <div class="flex gap-2">
+                <a href="index.html" target="_blank" class="text-xs bg-slate-800 px-3 py-2 rounded-xl">লাইভ সাইট</a>
+                <button onclick="logout()" class="text-xs bg-rose-600 px-3 py-2 rounded-xl font-bold">লগআউট</button>
+            </div>
+        </div>
+
+        <!-- Add Expense & Add Member Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Add Expense -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm space-y-3">
+                <h2 class="font-bold text-sm text-rose-600">+ নতুন খরচ (Expense) যুক্ত করুন</h2>
+                <input type="text" id="exp-reason" placeholder="খরচের বিবরণ (যেমন: নাস্তা খরচ)" class="w-full border rounded-xl px-3 py-2 text-sm">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="number" id="exp-amount" placeholder="টাকার পরিমাণ" class="border rounded-xl px-3 py-2 text-sm">
+                    <input type="date" id="exp-date" class="border rounded-xl px-3 py-2 text-sm">
+                </div>
+                <button onclick="addExpense()" class="w-full bg-rose-600 text-white py-2 rounded-xl text-sm font-bold">খরচ সেভ করুন</button>
+            </div>
+
+            <!-- Add New Member -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm space-y-3">
+                <h2 class="font-bold text-sm text-teal-700">+ নতুন সদস্য যুক্ত করুন</h2>
+                <div class="grid grid-cols-3 gap-2">
+                    <input type="number" id="m-sl" placeholder="SL (19)" class="border rounded-xl px-3 py-2 text-sm">
+                    <input type="text" id="m-name" placeholder="নাম" class="col-span-2 border rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <input type="text" id="m-cng" placeholder="গাড়ি নং" class="border rounded-xl px-3 py-2 text-sm">
+                    <input type="number" id="m-amt" placeholder="টাকা (100)" class="border rounded-xl px-3 py-2 text-sm">
+                    <input type="text" id="m-pin" maxlength="4" placeholder="পিন (1234)" class="border rounded-xl px-3 py-2 text-sm">
+                </div>
+                <button onclick="addNewMember()" class="w-full bg-teal-600 text-white py-2 rounded-xl text-sm font-bold">সদস্য যুক্ত করুন</button>
+            </div>
+        </div>
+
+        <!-- Edit Existing Members (Amount & PIN) -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm">
+            <h2 class="font-bold text-sm text-slate-800 mb-3">সদস্যদের টাকা (Amount) ও পিন আপডেট করুন</h2>
+            <div id="admin-members-table" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- Expenses List -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm">
+            <h2 class="font-bold text-sm text-rose-700 mb-3">খরচের তালিকা</h2>
+            <div id="admin-expenses-table" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getDatabase, ref, onValue, push, update, remove } from "https://gstatic.com";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+
+        // এখানে আপনার একই Firebase Config বসান
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_firebaseapp.com",
+            databaseURL: "https://YOUR_firebaseio.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (u) => {
+            document.getElementById('login-box').classList.toggle('hidden', !!u);
+            document.getElementById('dashboard').classList.toggle('hidden', !u);
+        });
+
+        window.login = () => signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value).catch(() => alert('ভুল ইমেইল বা পাসওয়ার্ড!'));
+        window.logout = () => signOut(auth);
+
+        onValue(ref(db, 'somiti_members'), (snap) => {
+            const data = snap.val() || {};
+            const box = document.getElementById('admin-members-table');
+            box.innerHTML = '';
+            Object.values(data).sort((a,b) => a.sl - b.sl).forEach(m => {
+                box.innerHTML += `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-xl text-xs border">
+                        <div class="font-bold w-36 truncate">${m.sl}. ${m.name} (${m.cng})</div>
+                        <div class="flex items-center gap-1.5">
+                            <span>৳</span>
+                            <input type="number" id="amt-${m.id}" value="${m.amount}" class="w-16 border rounded px-1.5 py-1 bg-white font-bold">
+                            <span>PIN:</span>
+                            <input type="text" id="pin-${m.id}" value="${m.pin}" maxlength="4" class="w-14 border rounded px-1.5 py-1 bg-white">
+                            <button onclick="saveMember('${m.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">সেভ</button>
+                            <button onclick="del('somiti_members/${m.id}')" class="text-rose-600 font-bold px-1">X</button>
+                        </div>
+                    </div>`;
+            });
+        });
+
+        onValue(ref(db, 'somiti_expenses'), (snap) => {
+            const data = snap.val() || {};
+            const box = document.getElementById('admin-expenses-table');
+            box.innerHTML = '';
+            Object.keys(data).reverse().forEach(k => {
+                const e = data[k];
+                box.innerHTML += `
+                    <div class="flex justify-between items-center p-2 bg-rose-50/50 rounded-xl text-xs">
+                        <span><b>${e.reason}</b> (${e.date || ''}) — ৳ ${e.amount}</span>
+                        <button onclick="del('somiti_expenses/${k}')" class="text-rose-600 font-bold">মুছুন</button>
+                    </div>`;
+            });
+        });
+
+        window.saveMember = async (id) => {
+            const amount = Number(document.getElementById(`amt-${id}`).value);
+            const pin = document.getElementById(`pin-${id}`).value;
+            await update(ref(db, `somiti_members/${id}`), { amount, pin });
+            alert('আপডেট হয়েছে!');
+        };
+
+        window.addNewMember = async () => {
+            const sl = Number(document.getElementById('m-sl').value);
+            const name = document.getElementById('m-name').value;
+            const cng = document.getElementById('m-cng').value;
+            const amount = Number(document.getElementById('m-amt').value || 0);
+            const pin = document.getElementById('m-pin').value || "1234";
+            if (!name) return alert('নাম দিন');
+            const newRef = push(ref(db, 'somiti_members'));
+            await update(newRef, { id: newRef.key, sl, name, cng, amount, pin, photo: "" });
+            alert('নতুন সদস্য যুক্ত হয়েছে!');
+        };
+
+        window.addExpense = async () => {
+            const reason = document.getElementById('exp-reason').value;
+            const amount = Number(document.getElementById('exp-amount').value);
+            const date = document.getElementById('exp-date').value;
+            if (!reason || !amount) return alert('বিবরণ ও টাকা দিন');
+            await push(ref(db, 'somiti_expenses'), { reason, amount, date });
+            alert('খরচ যুক্ত হয়েছে!');
+            document.getElementById('exp-reason').value = '';
+            document.getElementById('exp-amount').value = '';
+        };
+
+        window.del = async (path) => {
+            if (confirm('নিশ্চিতভাবে মুছে ফেলবেন?')) await remove(ref(db, path));
+        };
+    </script>
+</body>
+</html>
