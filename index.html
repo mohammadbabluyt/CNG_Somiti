@@ -103,10 +103,8 @@
                 <span>টাকা (Amount)</span>
             </div>
 
-            <!-- Member List Container -->
-            <div id="member-list-container" class="space-y-2.5">
-                <!-- Dynamic Cards Render Here -->
-            </div>
+            <!-- Member List Container (আপনার ১৮ জন সদস্যের তালিকা এখানে দেখাবে) -->
+            <div id="member-list-container" class="space-y-2.5"></div>
 
             <!-- Expense Details Section -->
             <div id="expense-section" class="hidden pt-4">
@@ -157,17 +155,15 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://gstatic.com";
-        import { getDatabase, ref, onValue, set, update } from "https://gstatic.com";
-
+    <!-- Main Script (Renders List Immediately + Connects Firebase) -->
+    <script>
         // ১. এখানে আপনার Firebase Config বসান
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_firebaseapp.com",
-            databaseURL: "https://YOUR_firebaseio.com",
+            authDomain: "YOUR_PROJECT_firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT_firebaseio.com",
             projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_appspot.com",
+            storageBucket: "YOUR_PROJECT_appspot.com",
             messagingSenderId: "YOUR_SENDER_ID",
             appId: "YOUR_APP_ID"
         };
@@ -175,6 +171,7 @@
         // ২. এখানে আপনার ImgBB API Key বসান
         const IMGBB_API_KEY = "YOUR_IMGBB_API_KEY";
 
+        // আপনার দেওয়া ১৮ জন সদস্যের তালিকা
         const initialMembers = [
             { id: "m01", sl: 1, name: "Sajjad", cng: "2014", amount: 100, pin: "1234", photo: "" },
             { id: "m02", sl: 2, name: "Masud", cng: "9136", amount: 100, pin: "1234", photo: "" },
@@ -196,11 +193,11 @@
             { id: "m18", sl: 18, name: "Alomgir", cng: "783", amount: 0, pin: "1234", photo: "" }
         ];
 
-        let membersMap = {};
-        initialMembers.forEach(m => { membersMap[m.id] = m; });
+        window.membersMap = {};
+        initialMembers.forEach(m => { window.membersMap[m.id] = m; });
 
-        let totalBalance = 1700;
-        let totalExpenses = 0;
+        window.totalBalance = 1700;
+        window.totalExpenses = 0;
 
         const cardColors = [
             "border-l-4 border-l-emerald-500",
@@ -218,23 +215,23 @@
                 : `https://ui-avatars.com{encodeURIComponent(m.name)}&background=0d9488&color=fff&bold=true&size=128`;
         }
 
-        function updateTotalsUI() {
-            document.getElementById('total-balance').innerText = `৳ ${toBn(totalBalance)}`;
-            document.getElementById('total-expenses').innerText = `৳ ${toBn(totalExpenses)}`;
-            document.getElementById('net-cash-note').innerText = `অবশিষ্ট ক্যাশ: ৳ ${toBn(totalBalance - totalExpenses)}`;
-        }
+        window.updateTotalsUI = function() {
+            document.getElementById('total-balance').innerText = `৳ ${toBn(window.totalBalance)}`;
+            document.getElementById('total-expenses').innerText = `৳ ${toBn(window.totalExpenses)}`;
+            document.getElementById('net-cash-note').innerText = `অবশিষ্ট ক্যাশ: ৳ ${toBn(window.totalBalance - window.totalExpenses)}`;
+        };
 
-        window.renderList = () => {
+        window.renderList = function() {
             const container = document.getElementById('member-list-container');
             const query = document.getElementById('search-input').value.toLowerCase();
             container.innerHTML = '';
 
-            const list = Object.values(membersMap).sort((a, b) => (a.sl || 999) - (b.sl || 999));
+            const list = Object.values(window.membersMap).sort((a, b) => (a.sl || 999) - (b.sl || 999));
             
             let sum = 0;
             list.forEach(m => { sum += Number(m.amount || 0); });
-            totalBalance = sum;
-            updateTotalsUI();
+            window.totalBalance = sum;
+            window.updateTotalsUI();
 
             list.forEach((m, index) => {
                 if (query && !m.name.toLowerCase().includes(query) && !String(m.cng).toLowerCase().includes(query)) return;
@@ -281,60 +278,11 @@
             if (window.lucide) lucide.createIcons();
         };
 
-        // Render initial list immediately
-        renderList();
+        // পেজ লোড হওয়ার সাথে সাথেই তালিকা দেখানো
+        window.renderList();
 
-        // Connect Firebase
-        let db = null;
-        try {
-            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-                const app = initializeApp(firebaseConfig);
-                db = getDatabase(app);
-
-                onValue(ref(db, 'somiti_members'), (snap) => {
-                    const val = snap.val();
-                    if (!val) {
-                        set(ref(db, 'somiti_members'), membersMap);
-                    } else {
-                        membersMap = val;
-                        renderList();
-                    }
-                });
-
-                onValue(ref(db, 'somiti_expenses'), (snap) => {
-                    const expData = snap.val() || {};
-                    let expSum = 0;
-                    const expContainer = document.getElementById('expense-list-container');
-                    expContainer.innerHTML = '';
-
-                    const keys = Object.keys(expData).reverse();
-                    keys.forEach(k => {
-                        const item = expData[k];
-                        const amt = Number(item.amount || 0);
-                        expSum += amt;
-                        expContainer.innerHTML += `
-                            <div class="flex justify-between items-center text-xs py-1.5 border-b border-slate-100 last:border-0">
-                                <div>
-                                    <p class="font-bold text-slate-800">${item.reason}</p>
-                                    <span class="text-[10px] text-slate-400">${item.date || ''}</span>
-                                </div>
-                                <span class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">৳ ${toBn(amt)}</span>
-                            </div>
-                        `;
-                    });
-
-                    document.getElementById('expense-section').classList.toggle('hidden', keys.length === 0);
-                    totalExpenses = expSum;
-                    updateTotalsUI();
-                });
-            }
-        } catch (err) {
-            console.error("Firebase Config Error:", err);
-        }
-
-        // Modal Controls
-        window.openPhotoModal = (id) => {
-            const m = membersMap[id];
+        window.openPhotoModal = function(id) {
+            const m = window.membersMap[id];
             if (!m) return;
             document.getElementById('modal-id').value = id;
             document.getElementById('modal-name').innerText = `${m.name} (${m.cng})`;
@@ -344,17 +292,66 @@
             document.getElementById('photo-modal').classList.replace('hidden', 'flex');
         };
 
-        window.closePhotoModal = () => {
+        window.closePhotoModal = function() {
             document.getElementById('photo-modal').classList.replace('flex', 'hidden');
         };
+    </script>
+
+    <!-- Firebase Realtime Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getDatabase, ref, onValue, set, update } from "https://gstatic.com";
+
+        let db = null;
+        if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+            const app = initializeApp(firebaseConfig);
+            db = getDatabase(app);
+
+            onValue(ref(db, 'somiti_members'), (snap) => {
+                const val = snap.val();
+                if (!val) {
+                    set(ref(db, 'somiti_members'), window.membersMap);
+                } else {
+                    window.membersMap = val;
+                    window.renderList();
+                }
+            });
+
+            onValue(ref(db, 'somiti_expenses'), (snap) => {
+                const expData = snap.val() || {};
+                let expSum = 0;
+                const expContainer = document.getElementById('expense-list-container');
+                expContainer.innerHTML = '';
+
+                const keys = Object.keys(expData).reverse();
+                keys.forEach(k => {
+                    const item = expData[k];
+                    const amt = Number(item.amount || 0);
+                    expSum += amt;
+                    expContainer.innerHTML += `
+                        <div class="flex justify-between items-center text-xs py-1.5 border-b border-slate-100 last:border-0">
+                            <div>
+                                <p class="font-bold text-slate-800">${item.reason}</p>
+                                <span class="text-[10px] text-slate-400">${item.date || ''}</span>
+                            </div>
+                            <span class="font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">৳ ${Number(amt).toLocaleString('bn-BD')}</span>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('expense-section').classList.toggle('hidden', keys.length === 0);
+                window.totalExpenses = expSum;
+                window.updateTotalsUI();
+            });
+        }
 
         window.uploadAvatar = async () => {
-            if (!db) return alert('প্রথমে কোডে আপনার Firebase Config বসান!');
+            if (!db) return alert('ছবি সেভ করার জন্য প্রথমে কোডে আপনার Firebase Config বসান!');
             const id = document.getElementById('modal-id').value;
             const pin = document.getElementById('modal-pin').value;
             const file = document.getElementById('modal-file').files[0];
 
-            if (!membersMap[id] || String(membersMap[id].pin) !== String(pin)) {
+            if (!window.membersMap[id] || String(window.membersMap[id].pin) !== String(pin)) {
                 return alert('ভুল পিন কোড! সঠিক ৪ সংখ্যার পিন দিন।');
             }
             if (!file) {
@@ -374,7 +371,7 @@
                 if (data.success) {
                     await update(ref(db, `somiti_members/${id}`), { photo: data.data.url });
                     alert('আপনার ছবি সফলভাবে আপডেট হয়েছে!');
-                    closePhotoModal();
+                    window.closePhotoModal();
                 } else {
                     alert('ছবি আপলোড ব্যর্থ হয়েছে। আপনার ImgBB API Key চেক করুন।');
                 }
