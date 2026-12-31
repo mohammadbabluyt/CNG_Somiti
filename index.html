@@ -26,11 +26,11 @@
             background: linear-gradient(135deg, #064e3b 0%, #0d9488 55%, #0284c7 100%);
         }
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-item {
-            animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .tap-btn {
             transition: transform 0.15s ease;
@@ -51,16 +51,19 @@
             <!-- Title Bar -->
             <div class="flex items-center justify-between mb-5 relative z-10">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0">
                         <i data-lucide="car-taxi-front" class="w-5 h-5 text-emerald-200"></i>
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-bold leading-tight">পশ্চিম দেওয়ান নগর সিএনজি চালক সমিতি</h1>
                         <p class="text-[11px] text-teal-100 flex items-center gap-1.5 mt-0.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> লাইভ হিসাব ও সদস্য তালিকা
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> সদস্য হিসাব ও লাইভ পোর্টাল
                         </p>
                     </div>
                 </div>
+                <span id="member-count-pill" class="bg-white/15 text-white text-xs font-bold px-2.5 py-1 rounded-xl border border-white/20 shrink-0">
+                    ৩৫ জন
+                </span>
             </div>
 
             <!-- Top 2 Cards: Total Balance & Total Expenses -->
@@ -71,8 +74,8 @@
                         <span class="text-xs font-medium">Total Balance (মোট জমা)</span>
                         <i data-lucide="wallet" class="w-4 h-4 text-emerald-300"></i>
                     </div>
-                    <p id="total-balance" class="text-2xl font-bold text-white">৳ ১,৭০০</p>
-                    <p id="net-cash-note" class="text-[10px] text-emerald-200 mt-0.5">অবশিষ্ট ক্যাশ: ৳ ১,৭০০</p>
+                    <p id="total-balance" class="text-2xl font-bold text-white">৳ ৩,৯০০</p>
+                    <p id="net-cash-note" class="text-[10px] text-emerald-200 mt-0.5">অবশিষ্ট ক্যাশ: ৳ ৩,৯০০</p>
                 </div>
 
                 <!-- Total Expenses -->
@@ -91,19 +94,19 @@
         <div class="px-4 mt-5 space-y-3">
             <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                <input type="text" id="search-input" onkeyup="renderList()" placeholder="নাম বা গাড়ির নম্বর লিখে খুঁজুন..." class="w-full bg-white pl-10 pr-4 py-2.5 rounded-2xl text-xs font-medium shadow-sm border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <input type="text" id="search-input" onkeyup="renderList()" placeholder="সদস্যের নাম বা সিএনজি নম্বর খুঁজুন..." class="w-full bg-white pl-10 pr-4 py-2.5 rounded-2xl text-xs font-medium shadow-sm border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
 
             <!-- Column Labels -->
             <div class="flex items-center justify-between px-3 py-1.5 bg-slate-200/70 rounded-xl text-[11px] font-bold text-slate-600">
                 <div class="flex items-center gap-3">
-                    <span>SL</span>
-                    <span>সদস্য ও গাড়ি নং</span>
+                    <span>ক্রমিক</span>
+                    <span>সদস্যের নাম ও সিএনজি নং</span>
                 </div>
-                <span>টাকা (Amount)</span>
+                <span>পরিমাণ (৳)</span>
             </div>
 
-            <!-- Member List Container (আপনার ১৮ জন সদস্যের তালিকা এখানে দেখাবে) -->
+            <!-- Member List Container -->
             <div id="member-list-container" class="space-y-2.5"></div>
 
             <!-- Expense Details Section -->
@@ -155,15 +158,15 @@
         </div>
     </div>
 
-    <!-- Main Script (Renders List Immediately + Connects Firebase) -->
+    <!-- Main Data & UI Script -->
     <script>
         // ১. এখানে আপনার Firebase Config বসান
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT_firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT_firebaseio.com",
+            authDomain: "YOUR_firebaseapp.com",
+            databaseURL: "https://YOUR_firebaseio.com",
             projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_appspot.com",
+            storageBucket: "YOUR_appspot.com",
             messagingSenderId: "YOUR_SENDER_ID",
             appId: "YOUR_APP_ID"
         };
@@ -171,32 +174,49 @@
         // ২. এখানে আপনার ImgBB API Key বসান
         const IMGBB_API_KEY = "YOUR_IMGBB_API_KEY";
 
-        // আপনার দেওয়া ১৮ জন সদস্যের তালিকা
+        // PDF থেকে প্রাপ্ত ৩৫ জন সদস্যের সম্পূর্ণ তালিকা
         const initialMembers = [
-            { id: "m01", sl: 1, name: "Sajjad", cng: "2014", amount: 100, pin: "1234", photo: "" },
-            { id: "m02", sl: 2, name: "Masud", cng: "9136", amount: 100, pin: "1234", photo: "" },
-            { id: "m03", sl: 3, name: "Alomgir", cng: "7067", amount: 100, pin: "1234", photo: "" },
-            { id: "m04", sl: 4, name: "Khurshed", cng: "6008", amount: 100, pin: "1234", photo: "" },
-            { id: "m05", sl: 5, name: "Aktar", cng: "8135", amount: 100, pin: "1234", photo: "" },
-            { id: "m06", sl: 6, name: "Lever Farok", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m07", sl: 7, name: "Jubayed", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m08", sl: 8, name: "Bacha", cng: "3274", amount: 100, pin: "1234", photo: "" },
-            { id: "m09", sl: 9, name: "Noyon", cng: "3172", amount: 100, pin: "1234", photo: "" },
-            { id: "m10", sl: 10, name: "Taleb", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m11", sl: 11, name: "Didar", cng: "3672", amount: 100, pin: "1234", photo: "" },
-            { id: "m12", sl: 12, name: "Hannan", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m13", sl: 13, name: "Monir", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m14", sl: 14, name: "Foysal", cng: "Hotel", amount: 100, pin: "1234", photo: "" },
-            { id: "m15", sl: 15, name: "Mona", cng: "July juddha", amount: 100, pin: "1234", photo: "" },
-            { id: "m16", sl: 16, name: "Yousuf", cng: "ON TEST", amount: 100, pin: "1234", photo: "" },
-            { id: "m17", sl: 17, name: "Arfat", cng: "5168", amount: 100, pin: "1234", photo: "" },
-            { id: "m18", sl: 18, name: "Alomgir", cng: "783", amount: 0, pin: "1234", photo: "" }
+            { id: "m01", sl: 1, name: "সাজ্জাদ", cng: "২০১৪", amount: 100, pin: "1234", photo: "" },
+            { id: "m02", sl: 2, name: "মাসুদ", cng: "", amount: 100, pin: "1234", photo: "" },
+            { id: "m03", sl: 3, name: "আলমগীর", cng: "৭০৬৭", amount: 100, pin: "1234", photo: "" },
+            { id: "m04", sl: 4, name: "খুরশেদ", cng: "৬০০৮", amount: 100, pin: "1234", photo: "" },
+            { id: "m05", sl: 5, name: "আক্তার", cng: "৮১৩৫", amount: 100, pin: "1234", photo: "" },
+            { id: "m06", sl: 6, name: "লিভার ফারুক", cng: "", amount: 100, pin: "1234", photo: "" },
+            { id: "m07", sl: 7, name: "জুবায়েদ", cng: "পরীক্ষাধীন", amount: 100, pin: "1234", photo: "" },
+            { id: "m08", sl: 8, name: "বাচ্চা", cng: "৩২৭৪", amount: 100, pin: "1234", photo: "" },
+            { id: "m09", sl: 9, name: "নয়ন", cng: "৩১৭২", amount: 100, pin: "1234", photo: "" },
+            { id: "m10", sl: 10, name: "তালেব", cng: "পরীক্ষাধীন", amount: 100, pin: "1234", photo: "" },
+            { id: "m11", sl: 11, name: "দিদার", cng: "৩৬৭২", amount: 100, pin: "1234", photo: "" },
+            { id: "m12", sl: 12, name: "হান্নান", cng: "পরীক্ষাধীন", amount: 100, pin: "1234", photo: "" },
+            { id: "m13", sl: 13, name: "মনির", cng: "", amount: 100, pin: "1234", photo: "" },
+            { id: "m14", sl: 14, name: "ফয়সাল", cng: "হোটেল", amount: 100, pin: "1234", photo: "" },
+            { id: "m15", sl: 15, name: "মনা", cng: "জুলাই যুদ্ধ", amount: 100, pin: "1234", photo: "" },
+            { id: "m16", sl: 16, name: "ইউসুফ", cng: "", amount: 100, pin: "1234", photo: "" },
+            { id: "m17", sl: 17, name: "আরফাত", cng: "৫১৬৮", amount: 100, pin: "1234", photo: "" },
+            { id: "m18", sl: 18, name: "আলমগীর", cng: "৭৮৩৬", amount: 100, pin: "1234", photo: "" },
+            { id: "m19", sl: 19, name: "আকবর", cng: "২১৬৯", amount: 100, pin: "1234", photo: "" },
+            { id: "m20", sl: 20, name: "নাসির", cng: "১২০৯", amount: 100, pin: "1234", photo: "" },
+            { id: "m21", sl: 21, name: "জসিম", cng: "৩৩৬০", amount: 100, pin: "1234", photo: "" },
+            { id: "m22", sl: 22, name: "ইলিয়াস", cng: "পাহাড়", amount: 100, pin: "1234", photo: "" },
+            { id: "m23", sl: 23, name: "ইসমাইল", cng: "পাহাড়", amount: 100, pin: "1234", photo: "" },
+            { id: "m24", sl: 24, name: "মনা", cng: "৯৯৩৯", amount: 100, pin: "1234", photo: "" },
+            { id: "m25", sl: 25, name: "আবিদ আলী", cng: "৭২০১", amount: 100, pin: "1234", photo: "" },
+            { id: "m26", sl: 26, name: "বাসি", cng: "", amount: 1000, pin: "1234", photo: "" },
+            { id: "m27", sl: 27, name: "নবী", cng: "৪১৪২", amount: 100, pin: "1234", photo: "" },
+            { id: "m28", sl: 28, name: "মিজান", cng: "৯০৬৮", amount: 100, pin: "1234", photo: "" },
+            { id: "m29", sl: 29, name: "রনি", cng: "পরীক্ষাধীন", amount: 100, pin: "1234", photo: "" },
+            { id: "m30", sl: 30, name: "বাবলু", cng: "০১৭০", amount: 100, pin: "1234", photo: "" },
+            { id: "m31", sl: 31, name: "ইব্রাহিম", cng: "", amount: 0, pin: "1234", photo: "" },
+            { id: "m32", sl: 32, name: "মুসা", cng: "", amount: 0, pin: "1234", photo: "" },
+            { id: "m33", sl: 33, name: "বখতিয়ার", cng: "", amount: 0, pin: "1234", photo: "" },
+            { id: "m34", sl: 34, name: "সাজু", cng: "", amount: 0, pin: "1234", photo: "" },
+            { id: "m35", sl: 35, name: "হৃদয়", cng: "পাহাড়", amount: 0, pin: "1234", photo: "" }
         ];
 
         window.membersMap = {};
         initialMembers.forEach(m => { window.membersMap[m.id] = m; });
 
-        window.totalBalance = 1700;
+        window.totalBalance = 3900;
         window.totalExpenses = 0;
 
         const cardColors = [
@@ -208,6 +228,7 @@
         ];
 
         const toBn = (num) => Number(num).toLocaleString('bn-BD');
+        const toBnDigits = (num) => String(num).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 
         function getAvatarUrl(m) {
             return m.photo && m.photo.trim() !== "" 
@@ -227,6 +248,7 @@
             container.innerHTML = '';
 
             const list = Object.values(window.membersMap).sort((a, b) => (a.sl || 999) - (b.sl || 999));
+            document.getElementById('member-count-pill').innerText = `${toBn(list.length)} জন`;
             
             let sum = 0;
             list.forEach(m => { sum += Number(m.amount || 0); });
@@ -238,21 +260,25 @@
 
                 const borderStyle = cardColors[index % cardColors.length];
                 const avatar = getAvatarUrl(m);
-                const isOnTest = String(m.cng).toUpperCase() === "ON TEST";
-                const cngBadgeClass = isOnTest 
+                const cngText = m.cng && m.cng.trim() !== "" ? m.cng : "নম্বর নেই";
+                const isSpecial = cngText === "পরীক্ষাধীন" || cngText === "নম্বর নেই";
+                
+                const cngBadgeClass = isSpecial 
                     ? "bg-amber-50 text-amber-700 border-amber-200" 
                     : "bg-teal-50 text-teal-800 border-teal-200";
                 
                 const amt = Number(m.amount || 0);
                 const amtBadgeClass = amt > 0 
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
-                    : "bg-slate-100 text-slate-500 border-slate-200";
+                    : "bg-slate-100 text-slate-400 border-slate-200";
+
+                const serialBn = toBnDigits(String(m.sl || index + 1).padStart(2, '0'));
 
                 container.innerHTML += `
                     <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 ${borderStyle} flex items-center justify-between gap-2.5 animate-item">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-6 text-center text-xs font-bold text-slate-400 shrink-0">
-                                ${String(m.sl || index + 1).padStart(2, '0')}
+                                ${serialBn}
                             </span>
                             <div onclick="openPhotoModal('${m.id}')" class="tap-btn relative shrink-0 cursor-pointer" title="ছবি পরিবর্তন করতে ক্লিক করুন">
                                 <img src="${avatar}" class="w-11 h-11 rounded-full object-cover border-2 border-slate-100 shadow-sm">
@@ -263,13 +289,13 @@
                             <div class="min-w-0">
                                 <h4 class="font-bold text-slate-900 text-sm truncate">${m.name}</h4>
                                 <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md border mt-0.5 ${cngBadgeClass}">
-                                    <i data-lucide="car" class="w-3 h-3"></i> ${m.cng}
+                                    <i data-lucide="car" class="w-3 h-3"></i> ${cngText}
                                 </span>
                             </div>
                         </div>
                         <div class="shrink-0 text-right">
                             <span class="inline-block text-xs font-bold px-3 py-1.5 rounded-xl border ${amtBadgeClass}">
-                                ৳ ${toBn(amt)}/-
+                                ${amt > 0 ? `৳ ${toBn(amt)}/-` : '৳ ০'}
                             </span>
                         </div>
                     </div>
@@ -278,14 +304,14 @@
             if (window.lucide) lucide.createIcons();
         };
 
-        // পেজ লোড হওয়ার সাথে সাথেই তালিকা দেখানো
+        // পেজ লোড হওয়ার সাথে সাথেই তালিকা দেখাবে
         window.renderList();
 
         window.openPhotoModal = function(id) {
             const m = window.membersMap[id];
             if (!m) return;
             document.getElementById('modal-id').value = id;
-            document.getElementById('modal-name').innerText = `${m.name} (${m.cng})`;
+            document.getElementById('modal-name').innerText = `${m.name} ${m.cng ? `(${m.cng})` : ''}`;
             document.getElementById('modal-avatar').src = getAvatarUrl(m);
             document.getElementById('modal-pin').value = '';
             document.getElementById('modal-file').value = '';
@@ -307,10 +333,10 @@
             const app = initializeApp(firebaseConfig);
             db = getDatabase(app);
 
-            onValue(ref(db, 'somiti_members'), (snap) => {
+            onValue(ref(db, 'somiti_members_v2'), (snap) => {
                 const val = snap.val();
                 if (!val) {
-                    set(ref(db, 'somiti_members'), window.membersMap);
+                    set(ref(db, 'somiti_members_v2'), window.membersMap);
                 } else {
                     window.membersMap = val;
                     window.renderList();
@@ -369,7 +395,7 @@
                 const res = await fetch(`https://imgbb.com{IMGBB_API_KEY}`, { method: 'POST', body: formData });
                 const data = await res.json();
                 if (data.success) {
-                    await update(ref(db, `somiti_members/${id}`), { photo: data.data.url });
+                    await update(ref(db, `somiti_members_v2/${id}`), { photo: data.data.url });
                     alert('আপনার ছবি সফলভাবে আপডেট হয়েছে!');
                     window.closePhotoModal();
                 } else {
