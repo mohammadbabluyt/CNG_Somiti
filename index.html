@@ -136,9 +136,10 @@
     width: 24px;
   }
 
+  /* Photo & Avatar Box */
   .avatar {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: linear-gradient(135deg, #0d9488, #059669);
     color: #ffffff;
@@ -148,6 +149,14 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid #ccfbf1;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .details h3 {
@@ -225,10 +234,11 @@
       <span>পরিমাণ (৳)</span>
     </div>
 
+    <!-- ০১. সাজ্জাদ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০১</span>
-        <div class="avatar">সা</div>
+        <div class="avatar"><img src="" alt="সা" onerror="this.parentElement.innerHTML='সা'"></div>
         <div class="details">
           <h3>সাজ্জাদ</h3>
           <span class="cng-tag">সিএনজি: ২০১৪</span>
@@ -237,10 +247,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০২. মাসুদ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০২</span>
-        <div class="avatar">মা</div>
+        <div class="avatar"><img src="" alt="মা" onerror="this.parentElement.innerHTML='মা'"></div>
         <div class="details">
           <h3>মাসুদ</h3>
           <span class="cng-tag">সিএনজি: ৯১৬২</span>
@@ -249,10 +260,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৩. আলমগীর -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৩</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আলমগীর</h3>
           <span class="cng-tag">সিএনজি: ৭০৬৭</span>
@@ -261,10 +273,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৪. খুরশেদ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৪</span>
-        <div class="avatar">খু</div>
+        <div class="avatar"><img src="" alt="খু" onerror="this.parentElement.innerHTML='খু'"></div>
         <div class="details">
           <h3>খুরশেদ</h3>
           <span class="cng-tag">সিএনজি: ৬০০৮</span>
@@ -273,10 +286,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৫. আক্তার -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৫</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আক্তার</h3>
           <span class="cng-tag">সিএনজি: ৮১৩৫</span>
@@ -285,10 +299,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৬. লিভার ফারুক -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৬</span>
-        <div class="avatar">লি</div>
+        <div class="avatar"><img src="" alt="লি" onerror="this.parentElement.innerHTML='লি'"></div>
         <div class="details">
           <h3>লিভার ফারুক</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -297,10 +312,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৭. জুবায়েদ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৭</span>
-        <div class="avatar">জু</div>
+        <div class="avatar"><img src="" alt="জু" onerror="this.parentElement.innerHTML='জু'"></div>
         <div class="details">
           <h3>জুবায়েদ</h3>
           <span class="cng-tag pending">পরীক্ষাধীন</span>
@@ -309,10 +325,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৮. বাচ্চা -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৮</span>
-        <div class="avatar">বা</div>
+        <div class="avatar"><img src="" alt="বা" onerror="this.parentElement.innerHTML='বা'"></div>
         <div class="details">
           <h3>বাচ্চা</h3>
           <span class="cng-tag">সিএনজি: ৩২৭৪</span>
@@ -321,10 +338,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ০৯. নয়ন -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">০৯</span>
-        <div class="avatar">ন</div>
+        <div class="avatar"><img src="" alt="ন" onerror="this.parentElement.innerHTML='ন'"></div>
         <div class="details">
           <h3>নয়ন</h3>
           <span class="cng-tag">সিএনজি: ৩১৭২</span>
@@ -333,10 +351,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১০. তালেব -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১০</span>
-        <div class="avatar">তা</div>
+        <div class="avatar"><img src="" alt="তা" onerror="this.parentElement.innerHTML='তা'"></div>
         <div class="details">
           <h3>তালেব</h3>
           <span class="cng-tag pending">পরীক্ষাধীন</span>
@@ -345,10 +364,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১১. দিদার -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১১</span>
-        <div class="avatar">দি</div>
+        <div class="avatar"><img src="" alt="দি" onerror="this.parentElement.innerHTML='দি'"></div>
         <div class="details">
           <h3>দিদার</h3>
           <span class="cng-tag">সিএনজি: ৩৬৭২</span>
@@ -357,10 +377,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১২. হান্নান -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১২</span>
-        <div class="avatar">হা</div>
+        <div class="avatar"><img src="" alt="হা" onerror="this.parentElement.innerHTML='হা'"></div>
         <div class="details">
           <h3>হান্নান</h3>
           <span class="cng-tag pending">পরীক্ষাধীন</span>
@@ -369,10 +390,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৩. মনির -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৩</span>
-        <div class="avatar">ম</div>
+        <div class="avatar"><img src="" alt="ম" onerror="this.parentElement.innerHTML='ম'"></div>
         <div class="details">
           <h3>মনির</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -381,10 +403,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৪. ফয়সাল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৪</span>
-        <div class="avatar">ফ</div>
+        <div class="avatar"><img src="" alt="ফ" onerror="this.parentElement.innerHTML='ফ'"></div>
         <div class="details">
           <h3>ফয়সাল</h3>
           <span class="cng-tag">হোটেল</span>
@@ -393,10 +416,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৫. মনা -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৫</span>
-        <div class="avatar">ম</div>
+        <div class="avatar"><img src="" alt="ম" onerror="this.parentElement.innerHTML='ম'"></div>
         <div class="details">
           <h3>মনা</h3>
           <span class="cng-tag">জুলাই যুদ্ধ</span>
@@ -405,10 +429,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৬. ইউসুফ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৬</span>
-        <div class="avatar">ইউ</div>
+        <div class="avatar"><img src="" alt="ইউ" onerror="this.parentElement.innerHTML='ইউ'"></div>
         <div class="details">
           <h3>ইউসুফ</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -417,10 +442,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৭. আরফাত -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৭</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আরফাত</h3>
           <span class="cng-tag">সিএনজি: ৫১৬৮</span>
@@ -429,10 +455,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৮. আলমগীর -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৮</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আলমগীর</h3>
           <span class="cng-tag">সিএনজি: ৭৮৩৬</span>
@@ -441,10 +468,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ১৯. আকবর -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">১৯</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আকবর</h3>
           <span class="cng-tag">সিএনজি: ২১৬৯</span>
@@ -453,10 +481,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২০. নাসির -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২০</span>
-        <div class="avatar">না</div>
+        <div class="avatar"><img src="" alt="না" onerror="this.parentElement.innerHTML='না'"></div>
         <div class="details">
           <h3>নাসির</h3>
           <span class="cng-tag">সিএনজি: ১২০৯</span>
@@ -465,10 +494,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২১. জসিম -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২১</span>
-        <div class="avatar">জ</div>
+        <div class="avatar"><img src="" alt="জ" onerror="this.parentElement.innerHTML='জ'"></div>
         <div class="details">
           <h3>জসিম</h3>
           <span class="cng-tag">সিএনজি: ৩৩৬০</span>
@@ -477,10 +507,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২২. ইলিয়াস -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২২</span>
-        <div class="avatar">ই</div>
+        <div class="avatar"><img src="" alt="ই" onerror="this.parentElement.innerHTML='ই'"></div>
         <div class="details">
           <h3>ইলিয়াস</h3>
           <span class="cng-tag">সিএনজি: ৬০২১</span>
@@ -489,10 +520,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৩. ইসমাইল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৩</span>
-        <div class="avatar">ই</div>
+        <div class="avatar"><img src="" alt="ই" onerror="this.parentElement.innerHTML='ই'"></div>
         <div class="details">
           <h3>ইসমাইল</h3>
           <span class="cng-tag">পাহাড়</span>
@@ -501,10 +533,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৪. মনা -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৪</span>
-        <div class="avatar">ম</div>
+        <div class="avatar"><img src="" alt="ম" onerror="this.parentElement.innerHTML='ম'"></div>
         <div class="details">
           <h3>মনা</h3>
           <span class="cng-tag">সিএনজি: ৯৯৩৯</span>
@@ -513,10 +546,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৫. আবিদ আলী -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৫</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আবিদ আলী</h3>
           <span class="cng-tag">সিএনজি: ৭২০১</span>
@@ -525,10 +559,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৬. বাসি -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৬</span>
-        <div class="avatar">বা</div>
+        <div class="avatar"><img src="" alt="বা" onerror="this.parentElement.innerHTML='বা'"></div>
         <div class="details">
           <h3>বাসি</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -537,10 +572,11 @@
       <span class="amount-badge">৳ ১,০০০/-</span>
     </div>
 
+    <!-- ২৭. নবী -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৭</span>
-        <div class="avatar">ন</div>
+        <div class="avatar"><img src="" alt="ন" onerror="this.parentElement.innerHTML='ন'"></div>
         <div class="details">
           <h3>নবী</h3>
           <span class="cng-tag">সিএনজি: ৪১৪২</span>
@@ -549,10 +585,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৮. মিজান -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৮</span>
-        <div class="avatar">মি</div>
+        <div class="avatar"><img src="" alt="মি" onerror="this.parentElement.innerHTML='মি'"></div>
         <div class="details">
           <h3>মিজান</h3>
           <span class="cng-tag">সিএনজি: ৯০৬৮</span>
@@ -561,10 +598,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ২৯. রনি -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">২৯</span>
-        <div class="avatar">র</div>
+        <div class="avatar"><img src="" alt="র" onerror="this.parentElement.innerHTML='র'"></div>
         <div class="details">
           <h3>রনি</h3>
           <span class="cng-tag pending">পরীক্ষাধীন</span>
@@ -573,10 +611,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩০. বাবলু -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩০</span>
-        <div class="avatar">বা</div>
+        <div class="avatar"><img src="" alt="বা" onerror="this.parentElement.innerHTML='বা'"></div>
         <div class="details">
           <h3>বাবলু</h3>
           <span class="cng-tag">সিএনজি: ০১৭০</span>
@@ -585,10 +624,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩১. রুবেল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩১</span>
-        <div class="avatar">রু</div>
+        <div class="avatar"><img src="" alt="রু" onerror="this.parentElement.innerHTML='রু'"></div>
         <div class="details">
           <h3>রুবেল</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -597,10 +637,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩২. মুসা -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩২</span>
-        <div class="avatar">মু</div>
+        <div class="avatar"><img src="" alt="মু" onerror="this.parentElement.innerHTML='মু'"></div>
         <div class="details">
           <h3>মুসা</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -609,10 +650,11 @@
       <span class="amount-badge">৳ ১,০০০/-</span>
     </div>
 
+    <!-- ৩৩. দুলাল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৩</span>
-        <div class="avatar">দু</div>
+        <div class="avatar"><img src="" alt="দু" onerror="this.parentElement.innerHTML='দু'"></div>
         <div class="details">
           <h3>দুলাল</h3>
           <span class="cng-tag">সিএনজি: ৫০৬</span>
@@ -621,10 +663,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৪. সাঈদ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৪</span>
-        <div class="avatar">সা</div>
+        <div class="avatar"><img src="" alt="সা" onerror="this.parentElement.innerHTML='সা'"></div>
         <div class="details">
           <h3>সাঈদ</h3>
           <span class="cng-tag pending">পরীক্ষাধীন</span>
@@ -633,10 +676,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৫. বাদশা -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৫</span>
-        <div class="avatar">বা</div>
+        <div class="avatar"><img src="" alt="বা" onerror="this.parentElement.innerHTML='বা'"></div>
         <div class="details">
           <h3>বাদশা</h3>
           <span class="cng-tag">সিএনজি: ১৬৩৪</span>
@@ -645,10 +689,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৬. মিজান -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৬</span>
-        <div class="avatar">মি</div>
+        <div class="avatar"><img src="" alt="মি" onerror="this.parentElement.innerHTML='মি'"></div>
         <div class="details">
           <h3>মিজান</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -657,10 +702,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৭. জাপর ইকবাল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৭</span>
-        <div class="avatar">জা</div>
+        <div class="avatar"><img src="" alt="জা" onerror="this.parentElement.innerHTML='জা'"></div>
         <div class="details">
           <h3>জাপর ইকবাল</h3>
           <span class="cng-tag">চায়ের দোকান</span>
@@ -669,10 +715,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৮. ওয়াসিম -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৮</span>
-        <div class="avatar">ও</div>
+        <div class="avatar"><img src="" alt="ও" onerror="this.parentElement.innerHTML='ও'"></div>
         <div class="details">
           <h3>ওয়াসিম</h3>
           <span class="cng-tag">পাহাড়</span>
@@ -681,10 +728,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৩৯. মমতাজ -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৩৯</span>
-        <div class="avatar">ম</div>
+        <div class="avatar"><img src="" alt="ম" onerror="this.parentElement.innerHTML='ম'"></div>
         <div class="details">
           <h3>মমতাজ</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -693,10 +741,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪০. নাজিম -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪০</span>
-        <div class="avatar">না</div>
+        <div class="avatar"><img src="" alt="না" onerror="this.parentElement.innerHTML='না'"></div>
         <div class="details">
           <h3>নাজিম</h3>
           <span class="cng-tag">ডিভি</span>
@@ -705,10 +754,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪১. বাবুল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪১</span>
-        <div class="avatar">বা</div>
+        <div class="avatar"><img src="" alt="বা" onerror="this.parentElement.innerHTML='বা'"></div>
         <div class="details">
           <h3>বাবুল</h3>
           <span class="cng-tag empty">নম্বর নেই</span>
@@ -717,10 +767,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪২. রফিক -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪২</span>
-        <div class="avatar">র</div>
+        <div class="avatar"><img src="" alt="র" onerror="this.parentElement.innerHTML='র'"></div>
         <div class="details">
           <h3>রফিক</h3>
           <span class="cng-tag">Tiger</span>
@@ -729,10 +780,11 @@
       <span class="amount-badge">৳ ২০০/-</span>
     </div>
 
+    <!-- ৪৩. আলমগীর -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৩</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আলমগীর</h3>
           <span class="cng-tag">রাদুনি</span>
@@ -741,10 +793,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪৪. সালাউদ্দিন -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৪</span>
-        <div class="avatar">সা</div>
+        <div class="avatar"><img src="" alt="সা" onerror="this.parentElement.innerHTML='সা'"></div>
         <div class="details">
           <h3>সালাউদ্দিন</h3>
           <span class="cng-tag">ব্যক্তিগত</span>
@@ -753,10 +806,11 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪৫. আলম -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৫</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আলম</h3>
           <span class="cng-tag">সিএনজি: ৪৪৮৪</span>
@@ -765,34 +819,37 @@
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪৬. রাসেল -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৬</span>
-        <div class="avatar">রা</div>
+        <div class="avatar"><img src="" alt="রা" onerror="this.parentElement.innerHTML='রা'"></div>
         <div class="details">
           <h3>রাসেল</h3>
-          <span class="cng-tag empty">০০৫৮</span>
+          <span class="cng-tag empty">নম্বর নেই</span>
         </div>
       </div>
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪৭. ইদ্রিস -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৭</span>
-        <div class="avatar">ই</div>
+        <div class="avatar"><img src="" alt="ই" onerror="this.parentElement.innerHTML='ই'"></div>
         <div class="details">
           <h3>ইদ্রিস</h3>
-          <span class="cng-tag empty">৫০৬</span>
+          <span class="cng-tag empty">নম্বর নেই</span>
         </div>
       </div>
       <span class="amount-badge">৳ ১০০/-</span>
     </div>
 
+    <!-- ৪৮. আলমগীর -->
     <div class="member-card">
       <div class="left-info">
         <span class="serial">৪৮</span>
-        <div class="avatar">আ</div>
+        <div class="avatar"><img src="" alt="আ" onerror="this.parentElement.innerHTML='আ'"></div>
         <div class="details">
           <h3>আলমগীর</h3>
           <span class="cng-tag">ফরিদপুর</span>
